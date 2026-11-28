@@ -1,5 +1,2 @@
-.webpack
+dist
 out
-
-preload.js
-preload.js.map

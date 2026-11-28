@@ -42,9 +42,8 @@ import { debug, error } from 'console'
 // for wildcard matching URLs to hide address bar for
 import { isMatch } from 'matcher'
 
-// Updaters
-import './workers/worker-shim'
-import updateWorker from 'worker-loader!./workers/updater-worker.js'
+// Updaters (built to dist/main/index.worker.js by build.ts)
+import { Worker } from 'worker_threads'
 
 // KCCP
 const kccp = require('../../kccacheproxy/src/proxy/proxy.js')
@@ -181,7 +180,7 @@ if (process.execPath.match(/(damecon(-browser)?|chrome)/)) {
   // app.commandLine.appendSwitch('proxy-server', '192.168.0.123:1235')
 }
 
-// https://www.electronforge.io/config/plugins/webpack#main-process-code
+// __dirname is dist/main at runtime (see build.ts); paths below are relative to that.
 const SHELL_ROOT_DIR = path.join(__dirname, '../../')
 const ROOT_DIR = path.join(__dirname, '../../../../')
 const PATHS = {
@@ -1084,7 +1083,7 @@ class Browser extends EventEmitter {
     // set up kc3 update worker thread
     kccp.logger.log(logSource, 'Starting KC3 update service')
 
-    this.updateWorker = new updateWorker()
+    this.updateWorker = new Worker(path.join(__dirname, 'index.worker.js'))
     this.updateWorker.on('message', this.handleWorkerMessage.bind(this))
 
     await this.updateKc3IfScheduled()

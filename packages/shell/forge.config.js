@@ -1,5 +1,10 @@
 const path = require('path')
 const fs = require('fs/promises')
+const { execFileSync } = require('child_process')
+
+// Bundle the app with Bun (see build.ts) into dist/.
+const bundle = (...args) =>
+  execFileSync('bun', ['build.ts', ...args], { cwd: __dirname, stdio: 'inherit' })
 
 module.exports = {
   packagerConfig: {
@@ -7,6 +12,13 @@ module.exports = {
     asar: true,
     extraResource: ['browser/ui'],
     icon: 'icon',
+    // Everything the app needs is bundled into dist/; ship only that and package.json,
+    // and leave out source maps.
+    ignore: (file) => {
+      if (!file) return false
+      if (/\.js\.map$/.test(file)) return true
+      return !/^[/\\](package\.json$|dist($|[/\\]))/.test(file)
+    },
   },
   rebuildConfig: {},
   makers: [
@@ -28,31 +40,9 @@ module.exports = {
       }),
     },
   ],
-  plugins: [
-    {
-      name: '@electron-forge/plugin-webpack',
-      config: {
-        mainConfig: './webpack.main.config.js',
-        renderer: {
-          config: './webpack.renderer.config.js',
-          entryPoints: [
-            {
-              name: 'browser',
-              preload: {
-                js: './preload.ts',
-              },
-            },
-          ],
-        },
-        devServer: {
-          client: {
-            overlay: false,
-          },
-        },
-      },
-    },
-  ].filter(Boolean),
   hooks: {
+    preStart: async () => bundle(),
+    prePackage: async () => bundle('--production'),
     postPackage: async (config, options) => {
       try {
         var src = path.join(__dirname, '../../extensions')
