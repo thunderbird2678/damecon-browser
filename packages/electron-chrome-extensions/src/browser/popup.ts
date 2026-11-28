@@ -14,7 +14,7 @@ export interface PopupAnchorRect {
 interface PopupViewOptions {
   extensionId: string
   session: Session
-  parent: Electron.BrowserWindow // BaseWindow // Electron 35
+  parent: Electron.BaseWindow
   url: string
   anchorRect: PopupAnchorRect
   alignment?: string
@@ -36,7 +36,7 @@ export class PopupView {
   }
 
   browserWindow?: BrowserWindow
-  parent?: Electron.BrowserWindow // BaseWindow // Electron 35
+  parent?: Electron.BaseWindow
   extensionId: string
 
   private anchorRect: PopupAnchorRect
@@ -58,7 +58,7 @@ export class PopupView {
     this.browserWindow = new BrowserWindow({
       show: false,
       frame: false,
-      parent: opts.parent as BrowserWindow, // Electron 35
+      parent: opts.parent,
       movable: false,
       maximizable: false,
       minimizable: false,

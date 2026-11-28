@@ -3,13 +3,15 @@
   "productName": "Damecon",
   "version": "0.11.3",
   "description": "A minimal browser designed for playing Kantai Collection via KC3Kai.",
-  "main": ".webpack/main",
+  "main": "dist/main/index.js",
   "scripts": {
-    "build": "npm run package",
+    "build": "bun run package",
     "start": "electron-forge start",
     "start:trace": "electron-forge start -- --trace-startup=\"*\" --trace-startup-file=\"$HOME/Desktop/trace.json\"",
     "package": "electron-forge package",
-    "make": "electron-forge make"
+    "make": "electron-forge make",
+    "postinstall": "node ../../scripts/link-electron.js",
+    "bundle": "bun build.ts"
   },
   "license": "MIT",
   "author": "Chami <planetarian@users.noreply.github.com>",
@@ -32,10 +34,7 @@
     "@electron-forge/maker-squirrel": "^7.8.1",
     "@electron-forge/maker-zip": "^7.8.1",
     "@electron-forge/plugin-auto-unpack-natives": "^7.8.1",
-    "@electron-forge/plugin-webpack": "^7.8.1",
-    "copy-webpack-plugin": "^13.0.0",
     "cross-env": "^7.0.3",
-    "electron": "^25.0.0",
-    "worker-loader": "^3.0.8"
+    "electron": "^35.7.5"
   }
 }

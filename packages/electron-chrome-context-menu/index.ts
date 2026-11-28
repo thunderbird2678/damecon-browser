@@ -212,8 +212,7 @@ saveImage()`
     } else {
       if (
         app.isEmojiPanelSupported() &&
-        !['number', 'tel', 'other'].includes(params.inputFieldType)
-        //!['input-number', 'input-telephone'].includes(params.formControlType) // Electron 35
+        !['input-number', 'input-telephone'].includes(params.formControlType)
       ) {
         append({
           label: labels.emoji,
@@ -291,23 +290,13 @@ saveImage()`
 
     append({
       label: labels.back,
-      enabled: webContents
-        //.navigationHistory // Electron 35
-        .canGoBack(),
-      click: () =>
-        webContents
-          //.navigationHistory // Electron 35
-          .goBack(),
+      enabled: webContents.navigationHistory.canGoBack(),
+      click: () => webContents.navigationHistory.goBack(),
     })
     append({
       label: labels.forward,
-      enabled: webContents
-        //.navigationHistory // Electron 35
-        .canGoForward(),
-      click: () =>
-        webContents
-          //.navigationHistory // Electron 35
-          .goForward(),
+      enabled: webContents.navigationHistory.canGoForward(),
+      click: () => webContents.navigationHistory.goForward(),
     })
     append({
       label: labels.reload,

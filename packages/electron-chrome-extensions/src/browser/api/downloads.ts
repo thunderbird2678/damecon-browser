@@ -254,7 +254,8 @@ export class DownloadsAPI {
       opts.headers = {}
       for (const header of options.headers) opts.headers[header.name] = header.value
     }
-    event.sender.session.downloadURL(options.url, opts)
+    const session = event.type === 'frame' ? event.sender.session : this.ctx.session
+    session.downloadURL(options.url, opts)
   }
 
   private erase(event: ExtensionEvent, query: chrome.downloads.DownloadQuery) {

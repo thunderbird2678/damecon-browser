@@ -14,9 +14,9 @@
     "./preload": "./dist/chrome-web-store.preload.js"
   },
   "scripts": {
-    "build": "yarn clean && tsc && node esbuild.config.js",
+    "build": "bun run clean && tsc && node esbuild.config.js",
     "clean": "node ../../scripts/clean.js",
-    "prepublish": "NODE_ENV=production yarn build"
+    "prepublish": "NODE_ENV=production bun run build"
   },
   "keywords": [
     "electron",
@@ -32,7 +32,7 @@
   "devDependencies": {
     "esbuild": "^0.25.6",
     "rimraf": "^6.0.1",
-    "typescript": "^5.8.3"
+    "typescript": "~5.8.3"
   },
   "dependencies": {
     "@types/chrome": "^0.0.300",

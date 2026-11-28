@@ -381,9 +381,7 @@ export class TabsAPI {
       ? this.ctx.store.getTabById(tabId)
       : this.ctx.store.getActiveTabFromWebContents(event.sender)
     if (!tab) return
-    tab
-      //.navigationHistory // Electron 35
-      .goForward()
+    tab.navigationHistory.goForward()
   }
 
   private goBack(event: ExtensionEvent, arg1?: unknown) {
@@ -392,9 +390,7 @@ export class TabsAPI {
       ? this.ctx.store.getTabById(tabId)
       : this.ctx.store.getActiveTabFromWebContents(event.sender)
     if (!tab) return
-    tab
-      //.navigationHistory // Electron 35
-      .goBack()
+    tab.navigationHistory.goBack()
   }
 
   onCreated(tabId: number) {

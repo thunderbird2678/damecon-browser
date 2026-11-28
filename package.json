@@ -11,19 +11,19 @@
     "packages/kccacheproxy"
   ],
   "scripts": {
-    "build": "yarn run build:context-menu && yarn run build:chrome-web-store && yarn run build:extensions && yarn run build:shell",
-    "build:chrome-web-store": "yarn --cwd ./packages/electron-chrome-web-store build",
-    "build:context-menu": "yarn --cwd ./packages/electron-chrome-context-menu build",
-    "build:extensions": "yarn --cwd ./packages/electron-chrome-extensions build",
-    "build:shell": "yarn --cwd ./packages/shell build",
-    "start": "yarn build:context-menu && yarn build:extensions && yarn build:chrome-web-store && yarn --cwd ./packages/shell start",
-    "start:debug": "cross-env DEBUG='electron*' yarn start",
-    "start:electron-dev": "cross-env ELECTRON_OVERRIDE_DIST_PATH=$(e show out --path) ELECTRON_ENABLE_LOGGING=1 yarn start",
-    "start:electron-dev:debug": "cross-env DEBUG='electron*' yarn start:electron-dev",
-    "start:electron-dev:trace": "cross-env ELECTRON_OVERRIDE_DIST_PATH=$(e show out --path) ELECTRON_ENABLE_LOGGING=1 yarn --cwd ./packages/shell start:trace",
-    "start:skip-build": "cross-env SHELL_DEBUG=true DEBUG='electron-chrome-extensions*' yarn --cwd ./packages/shell start",
-    "test": "yarn test:extensions",
-    "test:extensions": "yarn --cwd ./packages/electron-chrome-extensions test",
+    "build": "bun run build:context-menu && bun run build:chrome-web-store && bun run build:extensions && bun run build:shell",
+    "build:chrome-web-store": "bun run --cwd ./packages/electron-chrome-web-store build",
+    "build:context-menu": "bun run --cwd ./packages/electron-chrome-context-menu build",
+    "build:extensions": "bun run --cwd ./packages/electron-chrome-extensions build",
+    "build:shell": "bun run --cwd ./packages/shell build",
+    "start": "bun run build:context-menu && bun run build:extensions && bun run build:chrome-web-store && bun run --cwd ./packages/shell start",
+    "start:debug": "cross-env DEBUG='electron*' bun run start",
+    "start:electron-dev": "cross-env ELECTRON_OVERRIDE_DIST_PATH=$(e show out --path) ELECTRON_ENABLE_LOGGING=1 bun run start",
+    "start:electron-dev:debug": "cross-env DEBUG='electron*' bun run start:electron-dev",
+    "start:electron-dev:trace": "cross-env ELECTRON_OVERRIDE_DIST_PATH=$(e show out --path) ELECTRON_ENABLE_LOGGING=1 bun run --cwd ./packages/shell start:trace",
+    "start:skip-build": "cross-env SHELL_DEBUG=true DEBUG='electron-chrome-extensions*' bun run --cwd ./packages/shell start",
+    "test": "bun run test:extensions",
+    "test:extensions": "bun run --cwd ./packages/electron-chrome-extensions test",
     "prepare": "husky",
     "format": "prettier --write \"**/*.{js,jsx,ts,tsx,json,css}\"",
     "generate-noncompliant": "cat noncompliant.txt | awk '{print tolower($0)}' | xargs -I {} node ./scripts/generate-hash.js {}"
@@ -32,15 +32,18 @@
   "author": "Samuel Maddock <sam@samuelmaddock.com>",
   "dependencies": {},
   "devDependencies": {
-    "electron": "^25.0.0",
+    "electron": "^35.7.5",
     "husky": "^9.1.7",
     "lint-staged": "^16.1.2",
     "prettier": "^3.6.2"
   },
   "repository": "git@github.com:samuelmaddock/electron-browser-shell.git",
+  "packageManager": "bun@1.2.23",
   "engines": {
-    "node": "20 || >=22",
-    "yarn": ">= 1.10.0 < 2.0.0"
+    "bun": ">=1.2.0"
+  },
+  "patchedDependencies": {
+    "macos-alias@0.2.12": "patches/macos-alias@0.2.12.patch"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,json,css,md}": "prettier --write"
