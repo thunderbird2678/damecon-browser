@@ -174,7 +174,9 @@ app
 
     // Set up chai in the correct order
     const chai = require('chai')
-    chai.use(require('chai-as-promised'))
+    // chai-as-promised 8 is ESM-only; require() returns its module namespace.
+    const chaiAsPromised = require('chai-as-promised')
+    chai.use(chaiAsPromised.default ?? chaiAsPromised)
     // chai.use(require('dirty-chai'));
 
     const runner = mocha.run(cb)

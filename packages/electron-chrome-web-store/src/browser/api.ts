@@ -132,10 +132,7 @@ async function beginInstall(
     }
 
     const browserWindow = BrowserWindow.fromWebContents(sender)
-    if (
-      !senderFrame
-      // || senderFrame.isDestroyed() // Electron 35
-    ) {
+    if (!senderFrame || senderFrame.isDestroyed()) {
       return { result: Result.UNKNOWN_ERROR }
     }
 
@@ -223,11 +220,7 @@ export function registerWebStoreApi(webStoreState: WebStoreState) {
     if (result.result === Result.SUCCESS) {
       queueMicrotask(() => {
         const ext = webStoreState.session.getExtension(details.id)
-        if (
-          ext &&
-          senderFrame
-          // && !senderFrame.isDestroyed() // Electron 35
-        ) {
+        if (ext && senderFrame && !senderFrame.isDestroyed()) {
           try {
             senderFrame.send('chrome.management.onInstalled', getExtensionInfo(ext))
           } catch (error) {
