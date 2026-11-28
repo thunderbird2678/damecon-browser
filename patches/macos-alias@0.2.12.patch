@@ -1,0 +1,21 @@
+diff --git a/binding.gyp b/binding.gyp
+index a90e7797cc068ab55b873dd97898ad4de269d249..8d92d91035bbd9e3d10ca2e0c3f03da7e05fcd4f 100644
+--- a/binding.gyp
++++ b/binding.gyp
+@@ -5,6 +5,16 @@
+       "sources": [ "src/volume.cc" ],
+       "include_dirs" : [
+         "<!(node -e \"require('nan')\")"
++      ],
++      "conditions": [
++        ["OS=='mac'", {
++          "xcode_settings": {
++            "CLANG_CXX_LANGUAGE_STANDARD": "gnu++20"
++          },
++          "link_settings": {
++            "libraries": [ "-framework CoreFoundation" ]
++          }
++        }]
+       ]
+     }
+   ]

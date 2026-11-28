@@ -24,9 +24,9 @@
     "./preload": "./dist/chrome-extension-api.preload.js"
   },
   "scripts": {
-    "build": "yarn clean && tsc && node esbuild.config.js",
+    "build": "bun run clean && tsc && node esbuild.config.js",
     "clean": "node ../../scripts/clean.js",
-    "prepublishOnly": "NODE_ENV=production yarn build",
+    "prepublishOnly": "NODE_ENV=production bun run build",
     "pretest": "esbuild spec/fixtures/crx-test-preload.ts --bundle --external:electron --outfile=spec/fixtures/crx-test-preload.js --platform=node",
     "test": "node ./script/spec-runner.js"
   },
@@ -55,7 +55,7 @@
     "minimist": "^1.2.8",
     "mocha": "^11.7.1",
     "ts-node": "^10.9.2",
-    "typescript": "^5.8.3",
+    "typescript": "~5.8.3",
     "walkdir": "^0.4.1"
   },
   "peerDependencies": {}

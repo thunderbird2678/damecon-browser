@@ -34,16 +34,18 @@ Alternatively, use the zip file: `damecon-browser-*.zip`
 - Download and extract its contents to an empty folder, and run `damecon-browser.exe` from the extracted files.
 - This lets you use specific versions if desired, but lacks automatic updates.
 
-### From source code, using `yarn`:
+### From source code, using [`bun`](https://bun.sh):
+
+Requires bun and Node.js (Electron Forge's build tooling still runs on Node; bun handles installs and scripts).
 
 ```bash
 # Get the code
-git clone --recurse-submodules https://github.com/planetarian/damecon-browser
+git clone --recurse-submodules https://github.com/thunderbird2678/damecon-browser
 cd damecon-browser
 
 # Install and launch the browser
-yarn
-yarn start
+bun install
+bun start
 ```
 
 ### 🔌 Install extensions

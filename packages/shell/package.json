@@ -5,11 +5,12 @@
   "description": "A minimal browser designed for playing Kantai Collection via KC3Kai.",
   "main": ".webpack/main",
   "scripts": {
-    "build": "npm run package",
+    "build": "bun run package",
     "start": "electron-forge start",
     "start:trace": "electron-forge start -- --trace-startup=\"*\" --trace-startup-file=\"$HOME/Desktop/trace.json\"",
     "package": "electron-forge package",
-    "make": "electron-forge make"
+    "make": "electron-forge make",
+    "postinstall": "node ../../scripts/link-electron.js"
   },
   "license": "MIT",
   "author": "Chami <planetarian@users.noreply.github.com>",
