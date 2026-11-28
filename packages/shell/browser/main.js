@@ -149,6 +149,11 @@ if (gpuConfig.nativeBuffers) app.commandLine.appendSwitch('enable-native-gpu-mem
 if (gpuConfig.compositorResources)
   app.commandLine.appendSwitch('enable-gpu-memory-buffer-compositor-resources')
 app.commandLine.appendSwitch('enable-experimental-web-platform-features')
+// Chromium 115+ partitions storage for embedded third-party frames. KC3's main UI is a
+// DevTools panel (a chrome-extension:// frame inside devtools://devtools), so with
+// partitioning it gets an empty storage keyed to devtools instead of KC3's real one and
+// loses all its settings and data. Chrome exempts extensions from this; Electron doesn't.
+app.commandLine.appendSwitch('disable-features', 'ThirdPartyStoragePartitioning')
 
 //app.userAgentFallback = app.userAgentFallback.replace(' Electron/' + process.versions.electron, '');
 // Shorten 'Electron' so we can bypass Google's "Unsecure" browser block without losing version information
