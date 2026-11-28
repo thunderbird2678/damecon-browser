@@ -32,7 +32,7 @@ parentPort.on('message', async (msg) => {
     case 'do-kc3-update':
       if (!msg.data || !msg.data.path || !msg.data.channel)
         throw new Error('do-kc3-update data must be in the format { path, channel }')
-      await doUpdateKc3(msg.data.path, msg.data.channel)
+      await doUpdateKc3(msg.data.path, msg.data.channel, msg.data.fork)
       break
     case 'do-kccp-modder-update':
       await doUpdateKccpModder(msg.data.config)
@@ -42,7 +42,7 @@ parentPort.on('message', async (msg) => {
   }
 })
 
-const doUpdateKc3 = async function (extensionsPath, updateChannel) {
+const doUpdateKc3 = async function (extensionsPath, updateChannel, fork) {
   if (isKc3Updating) {
     parentPort.postMessage({ type: 'error-do-kc3-update', data: 'Update already in progress.' })
     return
@@ -55,7 +55,10 @@ const doUpdateKc3 = async function (extensionsPath, updateChannel) {
   })
 
   try {
-    await kc3Updater.update(extensionsPath, updateChannel)
+    const result = await kc3Updater.update(extensionsPath, updateChannel, fork)
+    if (updateChannel === 'fork' && result) {
+      parentPort.postMessage({ type: 'kc3-fork-update-result', data: result })
+    }
   } finally {
     isKc3Updating = false
     parentPort.postMessage({

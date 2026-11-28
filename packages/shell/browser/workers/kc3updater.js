@@ -7,6 +7,7 @@ import AdmZip from 'adm-zip'
 import git from 'isomorphic-git'
 import http from 'isomorphic-git/http/node'
 import ProcessTracker from './processtracker'
+import { updateFork } from './kc3forkupdater.js'
 import {
   onUpdateStarted,
   onUpdateProgress,
@@ -103,7 +104,24 @@ class KC3Updater {
     }
   }
 
-  async update(extensionsPath, channel) {
+  /**
+   * @param fork for the 'fork' channel: { location, branch }
+   * @returns for the 'fork' channel, the merge result { ok, message }
+   */
+  async update(extensionsPath, channel, fork) {
+    if (channel === 'fork') {
+      const updateProcess = self.newProcess('KC3 Update')
+      try {
+        const result = await updateFork(fork?.location, fork?.branch || 'develop', (name) =>
+          self.newProcess(name),
+        )
+        console.log('kc3updater.js: fork update:', result.message)
+        return result
+      } finally {
+        updateProcess.complete()
+      }
+    }
+
     if (!fs.existsSync(extensionsPath)) {
       try {
         fs.mkdirSync(extensionsPath)

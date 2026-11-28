@@ -449,8 +449,8 @@ class Settings {
 
   async getCustomKc3Path() {
     const channel = this.config.kc3kai.update.channel()
-    if (!channel.startsWith('custom')) {
-      console.error('Custom kc3 channel not selected.')
+    if (!channel.startsWith('custom') && channel !== 'fork') {
+      console.error('Custom or fork kc3 channel not selected.')
       return
     }
     const result = await sendToMain('kc3-select-custom-location')
@@ -460,6 +460,7 @@ class Settings {
 
     if (channel === 'custom1') this.config.kc3kai.custom1Location(path)
     else if (channel === 'custom2') this.config.kc3kai.custom2Location(path)
+    else if (channel === 'fork') this.config.kc3kai.forkLocation(path)
     else console.error('Unknown custom kc3 channel', channel)
   }
 

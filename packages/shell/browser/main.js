@@ -803,7 +803,7 @@ class Browser extends EventEmitter {
             await this.updateKc3IfScheduled()
           } else if (data.key === 'window.style.brightness') {
             nativeTheme.themeSource = data.value
-          } else if (data.key.startsWith('kc3kai.custom')) {
+          } else if (data.key.startsWith('kc3kai.custom') || data.key === 'kc3kai.forkLocation') {
             const kc3Path = this.getKc3Path()
             await this.checkStartKc3(kc3Path)
           } else if (data.key == 'kancolle.forceCookieHack' && data.value == true) {
@@ -1264,6 +1264,14 @@ class Browser extends EventEmitter {
       case 'status-kccp-modder-is-updating':
         this.kccpModderIsUpdating = msg.data.isUpdating
         this.sendToAllWindows(msg.type, msg.data)
+        break
+      case 'kc3-fork-update-result':
+        kccp.logger.log(logSource, 'KC3 fork update:', msg.data.message)
+        configStore.set(
+          'kc3kai.forkLastResult',
+          `${new Date().toLocaleString()}: ${msg.data.ok ? '' : '⚠ '}${msg.data.message}`,
+        )
+        this.sendToAllWindows('config-saved', configStore.all)
         break
       case 'error-do-kc3-update':
       case 'error-do-kccp-modder-update':
@@ -1838,7 +1846,8 @@ class Browser extends EventEmitter {
   getKc3Path() {
     const currentChannel = configStore.get('kc3kai.update.channel')
     let kc3Path
-    if (currentChannel.startsWith('custom'))
+    // custom1/custom2/fork are user-chosen folders (kc3kai.<channel>Location)
+    if (currentChannel.startsWith('custom') || currentChannel === 'fork')
       kc3Path = configStore.get(`kc3kai.${currentChannel}Location`)
     else kc3Path = path.join(PATHS.KC3_EXTENSIONS, 'kc3kai-' + currentChannel)
     return kc3Path
@@ -1889,7 +1898,14 @@ class Browser extends EventEmitter {
   async updateKc3(channel) {
     this.updateWorker.postMessage({
       type: 'do-kc3-update',
-      data: { path: PATHS.KC3_EXTENSIONS, channel },
+      data: {
+        path: PATHS.KC3_EXTENSIONS,
+        channel,
+        fork: {
+          location: configStore.get('kc3kai.forkLocation'),
+          branch: configStore.get('kc3kai.forkBranch'),
+        },
+      },
     })
   }
 

@@ -92,7 +92,7 @@ const configSchema = {
     update: {
       channel: {
         type: 'option',
-        options: ['release', 'master', 'develop', 'custom1', 'custom2'],
+        options: ['release', 'master', 'develop', 'fork', 'custom1', 'custom2'],
         default: 'release',
       },
       schedule: {
@@ -104,6 +104,10 @@ const configSchema = {
     },
     custom1Location: { type: 'string' },
     custom2Location: { type: 'string' },
+    // 'fork' channel: a git clone of a KC3Kai fork; updates merge upstream/<forkBranch> into it
+    forkLocation: { type: 'string' },
+    forkBranch: { type: 'string', default: 'develop' },
+    forkLastResult: { type: 'string' },
   },
   proxy: {
     enable: { type: 'bool', default: false },
